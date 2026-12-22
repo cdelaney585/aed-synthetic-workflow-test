@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en" class="calcite-mode-light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#122b36">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://js.arcgis.com 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://js.arcgis.com https://fonts.googleapis.com; connect-src 'self' https://*.arcgis.com https://*.arcgisonline.com; img-src 'self' data: blob: https://*.arcgis.com https://*.arcgisonline.com; font-src 'self' data: https://js.arcgis.com https://fonts.gstatic.com; worker-src 'self' blob: https://js.arcgis.com; object-src 'none'; base-uri 'none'">
+    <title>AED Field Lab | Synthetic test prototype</title>
+    <script type="module" src="https://js.arcgis.com/5.2.13/" integrity="sha384-H8m8Y0X+sCwpQw26oYI8u7YhoqxqqRTNPCJ375qz5svgA1+XjD4qx8FKifhBZ9B5" crossorigin="anonymous"></script>
+    <script type="module" src="./app.js"></script>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <div class="safety-banner">
+      <calcite-icon icon="exclamation-mark-triangle" scale="s" aria-hidden="true"></calcite-icon>
+      <strong>SYNTHETIC TEST ONLY — NOT FOR EMERGENCY RESPONSE</strong>
+    </div>
+
+    <header class="site-header">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"><calcite-icon icon="map-pin" scale="m"></calcite-icon></span>
+        <div>
+          <span class="brand-name">AED Field Lab</span>
+          <span class="brand-subtitle">Synthetic data workspace</span>
+        </div>
+      </div>
+      <nav class="header-actions" aria-label="Account and help">
+        <a id="helpLink" class="header-link" href="./help.html">Help &amp; guidance <span aria-hidden="true">↗</span></a>
+        <div class="account">
+          <span id="userName" class="account-name">Not signed in</span>
+          <calcite-button id="authButton" class="button button-light" kind="neutral" scale="s">Sign in</calcite-button>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main" class="workspace">
+      <div class="intro">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-dot"></span> A workspace for exploration</p>
+          <h1>Explore synthetic AED locations.</h1>
+          <p>Search a test origin, explore nearby records, and review network travel-time estimates.</p>
+        </div>
+        <div class="status-block">
+          <span class="status-label">Workspace status</span>
+          <span id="status" role="status" aria-live="polite">Initializing…</span>
+        </div>
+      </div>
+
+      <div id="errorAlert" class="error-alert" role="alert" hidden>
+        <calcite-notice kind="danger" icon open>
+          <strong slot="title">Something needs attention</strong>
+          <span id="errorMessage" slot="message"></span>
+        </calcite-notice>
+      </div>
+
+      <div class="workspace-grid">
+        <aside class="control-column" aria-label="Search and results">
+          <section class="panel search-panel" aria-labelledby="origin-heading">
+            <div class="section-heading">
+              <div><p class="step-label">01 / SET ORIGIN</p><h2 id="origin-heading">Start your exploration</h2></div>
+              <span class="section-icon" aria-hidden="true"><calcite-icon icon="pin" scale="s"></calcite-icon></span>
+            </div>
+            <p class="section-copy">Use a synthetic test address or a permitted test location.</p>
+            <label for="originAddress">Test address</label>
+            <div class="address-row">
+              <input id="originAddress" type="text" autocomplete="off" placeholder="Enter a test address" disabled>
+              <calcite-button id="geocodeButton" class="button button-primary" disabled>Search</calcite-button>
+            </div>
+            <div class="divider"><span>or</span></div>
+            <calcite-button id="locationButton" class="button button-outline location-button" appearance="outline" icon-start="pin" width="full" disabled>Use current location for testing</calcite-button>
+            <p class="privacy-note">Only use a location appropriate for this synthetic test. Your browser will ask for permission. <a href="./help.html#privacy">Privacy details</a></p>
+          </section>
+
+          <section class="panel analysis-panel" aria-labelledby="analysis-heading">
+            <div class="section-heading">
+              <div><p class="step-label">02 / ANALYZE</p><h2 id="analysis-heading">Travel-time snapshot</h2></div>
+              <span class="section-icon" aria-hidden="true"><calcite-icon icon="clock" scale="s"></calcite-icon></span>
+            </div>
+            <p class="section-copy">Count synthetic records within estimated network travel times.</p>
+            <div class="metrics">
+              <div class="metric"><span class="metric-label">5 minutes</span><output id="countFive" class="metric-value" aria-label="Count within 5 minutes">—</output><span class="metric-caption">test records</span></div>
+              <div class="metric"><span class="metric-label">10 minutes</span><output id="countTen" class="metric-value" aria-label="Count within 10 minutes">—</output><span class="metric-caption">test records</span></div>
+            </div>
+            <calcite-button id="countButton" class="button button-outline full-width" appearance="outline" icon-end="arrow-right" width="full" disabled>Calculate counts</calcite-button>
+            <p class="fine-print">Estimates depend on the network and settings; they are not emergency response times.</p>
+          </section>
+
+          <section class="panel results-panel" aria-labelledby="results-heading">
+            <div class="section-heading">
+              <div><p class="step-label">03 / REVIEW</p><h2 id="results-heading">Nearby test records</h2></div>
+              <span class="section-icon" aria-hidden="true"><calcite-icon icon="list" scale="s"></calcite-icon></span>
+            </div>
+            <div id="resultList" aria-live="polite">
+              <div class="empty-state"><span class="empty-symbol" aria-hidden="true">⌁</span><strong>Nothing to review yet</strong><p>Sign in and set a test origin to begin exploring.</p></div>
+            </div>
+          </section>
+        </aside>
+
+        <div class="main-column">
+          <section class="map-panel" aria-labelledby="map-heading">
+            <div class="map-header">
+              <div><p class="step-label">MAP / SYNTHETIC DATA</p><h2 id="map-heading">Study area</h2></div>
+              <span class="map-tag"><span></span> Test environment</span>
+            </div>
+            <div class="map-frame">
+              <div id="mapContainer" aria-label="Synthetic AED map"></div>
+              <div class="map-placeholder" aria-hidden="true"><span class="placeholder-ring"><calcite-icon icon="map" scale="l"></calcite-icon></span><strong>Map workspace</strong><span>Your test map will appear here.</span></div>
+            </div>
+            <div class="map-footer"><span><span class="legend-dot"></span> Synthetic locations only</span><span id="routeStatus" role="status" aria-live="polite">No route selected</span></div>
+          </section>
+
+          <section class="panel editor-panel" aria-labelledby="editor-heading">
+            <div class="section-heading editor-heading">
+              <div><p class="step-label">CONTRIBUTE / SYNTHETIC DATA</p><h2 id="editor-heading">Manage test records</h2><p class="section-copy">Create a test record or edit one you own, subject to your account permissions.</p></div>
+              <span class="section-icon" aria-hidden="true"><calcite-icon icon="pencil" scale="s"></calcite-icon></span>
+            </div>
+            <div id="editorContainer"><div class="editor-empty">Sign in to access the test record editor.</div></div>
+          </section>
+        </div>
+      </div>
+      <footer class="site-footer"><span>AED Field Lab <span class="footer-divider">/</span> Synthetic prototype</span><a href="./help.html">About this workspace →</a></footer>
+    </main>
+  </body>
+</html>

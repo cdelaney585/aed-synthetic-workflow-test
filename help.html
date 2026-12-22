@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en" class="calcite-mode-light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#122b36">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://js.arcgis.com 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://js.arcgis.com https://fonts.googleapis.com; connect-src 'self' https://*.arcgis.com https://*.arcgisonline.com; img-src 'self' data: blob: https://*.arcgis.com https://*.arcgisonline.com; font-src 'self' data: https://js.arcgis.com https://fonts.gstatic.com; worker-src 'self' blob: https://js.arcgis.com; object-src 'none'; base-uri 'none'">
+    <title>Help &amp; guidance | AED Field Lab</title>
+    <script type="module" src="https://js.arcgis.com/5.2.13/" integrity="sha384-H8m8Y0X+sCwpQw26oYI8u7YhoqxqqRTNPCJ375qz5svgA1+XjD4qx8FKifhBZ9B5" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <div class="safety-banner">
+      <calcite-icon icon="exclamation-mark-triangle" scale="s" aria-hidden="true"></calcite-icon>
+      <strong>SYNTHETIC TEST ONLY — NOT FOR EMERGENCY RESPONSE</strong>
+    </div>
+    <header class="site-header">
+      <a class="brand brand-link" href="./index.html">
+        <span class="brand-mark" aria-hidden="true"><calcite-icon icon="map-pin" scale="m"></calcite-icon></span>
+        <span><span class="brand-name">AED Field Lab</span><span class="brand-subtitle">Synthetic data workspace</span></span>
+      </a>
+      <a class="header-link back-link" href="./index.html">← Back to workspace</a>
+    </header>
+    <main id="main" class="help-page">
+      <div class="help-intro">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> FIELD GUIDE / 01</p>
+        <h1>Help &amp; guidance.</h1>
+        <p>A quick guide to exploring the prototype responsibly, with synthetic records only.</p>
+      </div>
+      <div class="help-layout">
+        <nav class="help-nav" aria-label="On this page">
+          <p class="step-label">ON THIS PAGE</p>
+          <a href="#start">Getting started</a><a href="#explore">Explore &amp; estimate</a><a href="#records">Test records &amp; attachments</a><a href="#privacy">Location &amp; privacy</a><a href="#accessibility">Accessibility</a>
+        </nav>
+        <div class="help-content">
+          <calcite-notice class="help-callout" kind="warning" icon open>
+            <strong slot="title">Keep the test synthetic.</strong>
+            <span slot="message">This prototype is for testing only. Do not rely on its locations, routes, or estimates for emergency response. Do not enter real personal or sensitive information.</span>
+          </calcite-notice>
+          <section id="start" class="help-section">
+            <p class="step-label">01 / ACCESS</p><h2>Getting started</h2>
+            <ol><li>Select <strong>Sign in</strong> in the workspace and follow the ArcGIS sign-in prompts using an authorized test account.</li><li>Return to the workspace after sign-in. Available tools depend on your account, permissions, and the configured services.</li><li>Enter a synthetic test address and select <strong>Search</strong>, or use a location appropriate for testing.</li></ol>
+            <p>If sign-in or a tool is unavailable, check your connection and account permissions with the prototype administrator.</p>
+          </section>
+          <section id="explore" class="help-section">
+            <p class="step-label">02 / EXPLORE</p><h2>Explore &amp; estimate</h2>
+            <p>Use the map and nearby test records to explore the synthetic dataset. Select <strong>Calculate counts</strong> to request the 5- and 10-minute network travel-time counts when an origin is available. Select a record to review available details and routing information.</p>
+            <p>Network travel times are estimates based on the configured network, travel mode, and service data. They can differ from actual conditions and are not emergency response times. Service availability and permissions may affect results.</p>
+          </section>
+          <section id="records" class="help-section">
+            <p class="step-label">03 / CONTRIBUTE</p><h2>Test records &amp; attachments</h2>
+            <p>When enabled for your account, use the editor to create synthetic records and edit records you own. Save your changes in the editor and review any feedback it provides. Editing is subject to service settings and permissions.</p>
+            <p>Record details may include photos or PDF documents. Where attachment tools are available and permitted, use them to view or add synthetic test files. Never upload real personal information, sensitive documents, or images of real people.</p>
+          </section>
+          <section id="privacy" class="help-section">
+            <p class="step-label">04 / PRIVACY</p><h2>Location &amp; privacy</h2>
+            <p><strong>Use current location for testing</strong> requests your device’s location through your browser. The browser asks for permission; you can decline or revoke it in browser settings. Use it only when sharing that location is appropriate for the synthetic test.</p>
+            <p>Your selected origin or device location may be sent to configured mapping, geocoding, or routing services to fulfill requests, subject to those services’ privacy and retention policies. Use a synthetic address instead if you do not want to share your device location.</p>
+          </section>
+          <section id="accessibility" class="help-section">
+            <p class="step-label">05 / ACCESSIBILITY</p><h2>Working with the interface</h2>
+            <p>Use Tab and Shift+Tab to move between controls, and Enter or Space to activate buttons. A skip link at the top moves directly to the main content. Status and error messages are announced to assistive technology. Map and editor keyboard interactions depend on their ArcGIS components.</p>
+            <p>Zoom your browser or use a narrow screen as needed; the workspace rearranges to fit. If a control is unavailable, sign in and check the workspace status for guidance.</p>
+          </section>
+        </div>
+      </div>
+      <footer class="site-footer"><span>AED Field Lab <span class="footer-divider">/</span> Synthetic prototype</span><a href="./index.html">Return to workspace →</a></footer>
+    </main>
+  </body>
+</html>
