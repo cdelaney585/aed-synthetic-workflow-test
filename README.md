@@ -15,4 +15,8 @@ This prototype tests an ArcGIS Online app-creation workflow. It uses a private, 
 
 The app's built-in help explains day-to-day use and privacy. Network analysis submits the origin and test point coordinates to ArcGIS services; a current location is shared only after browser permission and subsequent requests. Counts fail closed if the service response or destination set is incomplete, and are limited to 1,000 destinations. ArcGIS may charge for successful or failed requests.
 
+## Tests
+
+From the repository root, run `python -m unittest discover -s fixtures -v` for the synthetic fixture checks. Run `python test_network.py` for mocked network behavior; this second test requires the Python `quickjs` package. These tests do not replace authenticated browser, editing, service-permission, or live network tests. See `fixtures/TEST_PLAN.md`.
+
 The HTML pins the ArcGIS SDK entry point to a specific release and verifies its integrity; its imported modules are still loaded from Esri's CDN and are not individually integrity-pinned. The Content Security Policy limits resource origins but does not protect against a compromise of an allowed origin. Reassess this residual supply-chain risk before any production use. When upgrading the SDK, independently verify the new release and integrity hash, update both HTML pages, and retest. Deployments using other service origins must also update the policy in both pages deliberately.
