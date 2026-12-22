@@ -148,11 +148,11 @@ async function openSession(credential, current) {
     };
   }
   if (!templates.length) throw new Error("A feature template is required for synthetic record creation.");
-  const map = new sdk.Map({ layers: [candidate] });
+  const map = new sdk.Map({ basemap: "streets-vector", layers: [candidate] });
   const element = document.createElement("arcgis-map");
   element.id = "syntheticMap";
   element.map = map;
-  element.spatialReference = { wkid: 4326 };
+  element.spatialReference = { wkid: 3857 };
   element.center = [0, 0];
   element.zoom = 2;
   ui.mapContainer.replaceChildren(element);
@@ -169,7 +169,7 @@ async function openSession(credential, current) {
     "RoadReference", "AccessNotes", "PhotoFile", "DocumentFile"];
   editor.layerInfos = [{
     layer: candidate,
-    formTemplate: {
+    formTemplate: new sdk.FormTemplate({
       title: "Synthetic test record",
       description: "Synthetic data only. Name and status identify test records. Service owners and administrators may bypass owner-only restrictions.",
       supportsAttachmentElements: true,
@@ -178,16 +178,14 @@ async function openSession(credential, current) {
         .map((fieldName) => ({
           type: "field", fieldName,
           ...(["Name", "Status"].includes(fieldName) ? { editableExpression: "test-label-locked" } : {})
-        })), {
-          type: "attachment",
+        })), new sdk.AttachmentElement({
           label: "Synthetic documents and images",
-          input: {
-            type: "attachment",
+          input: new sdk.AttachmentInput({
             attachmentAssociationType: "any",
-            inputTypes: [{ type: "document" }, { type: "image" }]
-          }
-        }]
-    }
+            inputTypes: [new sdk.DocumentInput(), new sdk.ImageInput()]
+          })
+        })]
+    })
   }];
   ui.editorContainer.replaceChildren(editor);
   candidate.on("edits", () => {
@@ -291,7 +289,10 @@ async function locate() {
       navigator.geolocation.getCurrentPosition(resolve, reject, { timeout: 15000, maximumAge: 0 }));
     if (current === generation) setOrigin(position.coords, "Device location");
   } catch (e) {
-    if (current === generation) error(`Location unavailable: ${e.message || "Permission denied or position unavailable"}`);
+    if (current === generation) {
+      message("Device location unavailable. Choose a synthetic test origin.");
+      error(`Location unavailable: ${e.message || "Permission denied or position unavailable"}`);
+    }
   } finally {
     finish(current);
   }
@@ -424,14 +425,20 @@ async function initialize() {
     config = validateConfig(loaded.config);
     network = await import("./network.js");
     if (!window.$arcgis?.import) throw new Error("ArcGIS SDK loader is unavailable.");
-    const [esriConfig, IdentityManager, OAuthInfo, Map, FeatureLayer, PortalItem, request, Graphic] =
+    const [esriConfig, IdentityManager, OAuthInfo, Map, FeatureLayer, PortalItem, request, Graphic,
+      FormTemplate, AttachmentElement, AttachmentInput, DocumentInput, ImageInput] =
       await window.$arcgis.import([
         "@arcgis/core/config.js", "@arcgis/core/identity/IdentityManager.js",
         "@arcgis/core/identity/OAuthInfo.js", "@arcgis/core/Map.js",
         "@arcgis/core/layers/FeatureLayer.js", "@arcgis/core/portal/PortalItem.js",
-        "@arcgis/core/request.js", "@arcgis/core/Graphic.js"
+        "@arcgis/core/request.js", "@arcgis/core/Graphic.js",
+        "@arcgis/core/form/FormTemplate.js", "@arcgis/core/form/elements/AttachmentElement.js",
+        "@arcgis/core/form/elements/inputs/attachments/AttachmentInput.js",
+        "@arcgis/core/form/elements/inputs/attachments/DocumentInput.js",
+        "@arcgis/core/form/elements/inputs/attachments/ImageInput.js"
       ]);
-    sdk = { Map, FeatureLayer, PortalItem, request, Graphic };
+    sdk = { Map, FeatureLayer, PortalItem, request, Graphic,
+      FormTemplate, AttachmentElement, AttachmentInput, DocumentInput, ImageInput };
     identity = IdentityManager;
     esriConfig.portalUrl = config.portalUrl;
     identity.registerOAuthInfos([new OAuthInfo({
