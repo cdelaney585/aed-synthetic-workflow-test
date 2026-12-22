@@ -1,0 +1,133 @@
+{
+  "displayFieldName": "Name",
+  "geometryType": "esriGeometryPoint",
+  "spatialReference": {
+    "wkid": 4326
+  },
+  "fields": [
+    {
+      "name": "OBJECTID",
+      "type": "esriFieldTypeOID",
+      "alias": "Object ID"
+    },
+    {
+      "name": "FacilityID",
+      "type": "esriFieldTypeString",
+      "alias": "Synthetic Fixture ID",
+      "length": 32
+    },
+    {
+      "name": "Name",
+      "type": "esriFieldTypeString",
+      "alias": "Display Name",
+      "length": 80
+    },
+    {
+      "name": "Status",
+      "type": "esriFieldTypeString",
+      "alias": "Fixture Status",
+      "length": 60
+    },
+    {
+      "name": "Notes",
+      "type": "esriFieldTypeString",
+      "alias": "Safety Notes",
+      "length": 255
+    },
+    {
+      "name": "SiteType",
+      "type": "esriFieldTypeString",
+      "alias": "Synthetic Site Type",
+      "length": 80
+    },
+    {
+      "name": "RoadReference",
+      "type": "esriFieldTypeString",
+      "alias": "Approximate Road Reference",
+      "length": 120
+    },
+    {
+      "name": "AccessNotes",
+      "type": "esriFieldTypeString",
+      "alias": "Access Notes",
+      "length": 160
+    },
+    {
+      "name": "PhotoFile",
+      "type": "esriFieldTypeString",
+      "alias": "Synthetic Photo Fixture",
+      "length": 80
+    },
+    {
+      "name": "DocumentFile",
+      "type": "esriFieldTypeString",
+      "alias": "Synthetic Document Fixture",
+      "length": 80
+    }
+  ],
+  "features": [
+    {
+      "geometry": {
+        "x": -117.182,
+        "y": 34.0554,
+        "spatialReference": {
+          "wkid": 4326
+        }
+      },
+      "attributes": {
+        "OBJECTID": 1,
+        "FacilityID": "AED-SYN-RED-001",
+        "Name": "Synthetic AED Test Point 001",
+        "Status": "SYNTHETIC TEST ONLY - NOT VERIFIED",
+        "Notes": "Synthetic test point near a public-road reference; not a real AED location. Synthetic test data; do not navigate to or rely on this record.",
+        "SiteType": "Synthetic AED point (test fixture only)",
+        "RoadReference": "E Redlands Blvd / N Orange St vicinity (synthetic approximation)",
+        "AccessNotes": "No access information; this is not a real site.",
+        "PhotoFile": "synthetic_aed_test_photo.png",
+        "DocumentFile": "synthetic_aed_test_document.pdf"
+      }
+    },
+    {
+      "geometry": {
+        "x": -117.1787,
+        "y": 34.062,
+        "spatialReference": {
+          "wkid": 4326
+        }
+      },
+      "attributes": {
+        "OBJECTID": 2,
+        "FacilityID": "AED-SYN-RED-002",
+        "Name": "Synthetic AED Test Point 002",
+        "Status": "SYNTHETIC TEST ONLY - NOT VERIFIED",
+        "Notes": "Synthetic test point near a public-road reference; not a real AED location. Synthetic test data; do not navigate to or rely on this record.",
+        "SiteType": "Synthetic AED point (test fixture only)",
+        "RoadReference": "E Citrus Ave / N University St vicinity (synthetic approximation)",
+        "AccessNotes": "No access information; this is not a real site.",
+        "PhotoFile": "synthetic_aed_test_photo.png",
+        "DocumentFile": "synthetic_aed_test_document.pdf"
+      }
+    },
+    {
+      "geometry": {
+        "x": -117.169,
+        "y": 34.0675,
+        "spatialReference": {
+          "wkid": 4326
+        }
+      },
+      "attributes": {
+        "OBJECTID": 3,
+        "FacilityID": "AED-SYN-RED-003",
+        "Name": "Synthetic AED Test Point 003",
+        "Status": "SYNTHETIC TEST ONLY - NOT VERIFIED",
+        "Notes": "Synthetic test point near a public-road reference; not a real AED location. Synthetic test data; do not navigate to or rely on this record.",
+        "SiteType": "Synthetic AED point (test fixture only)",
+        "RoadReference": "Lugonia Ave / Alabama St vicinity (synthetic approximation)",
+        "AccessNotes": "No access information; this is not a real site.",
+        "PhotoFile": "synthetic_aed_test_photo.png",
+        "DocumentFile": "synthetic_aed_test_document.pdf"
+      }
+    }
+  ]
+}
